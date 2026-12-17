@@ -9,6 +9,18 @@ os.makedirs(OUT, exist_ok=True)
 def esc(s):
     return s.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
+import base64
+FONTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+def font_face(family, fname, weight=None):
+    b64 = base64.b64encode(open(os.path.join(FONTDIR, fname), "rb").read()).decode()
+    w = f"font-weight:{weight};" if weight else ""
+    return (f"@font-face{{font-family:'{family}';{w}font-style:normal;"
+            f"src:url(data:font/woff2;base64,{b64}) format('woff2')}}")
+FACES = (font_face("InterEmbed", "inter-700.subset.woff2", 700)
+         + font_face("GeistMonoEmbed", "geist-mono-500.subset.woff2"))
+SANS = "'InterEmbed',ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif"
+MONO = "'GeistMonoEmbed',ui-monospace,SFMono-Regular,Menlo,monospace"
+
 BG="#0b0b0c"; BORDER="#1c1c1f"; WHITE="#f5f5f3"; GREY="#6e6e73"; DIM="#9a9aa0"; RED="#ff453a"
 W,H = 1000,220
 SX,SY,FS = 44,164,20
@@ -48,7 +60,7 @@ for i,txt in enumerate(lines):
         f'<animate attributeName="width" dur="{CYCLE}s" repeatCount="indefinite" '
         f'keyTimes="{nums(kt)}" values="{nums(wv)}"/></rect></clipPath>')
     textels.append(
-        f'<text x="{SX}" y="{SY}" clip-path="url(#c{i})" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" '
+        f'<text x="{SX}" y="{SY}" clip-path="url(#c{i})" font-family="{MONO}" '
         f'font-size="{FS}" fill="{DIM}">{esc(txt)}</text>')
     caretels.append(
         f'<g><animate attributeName="opacity" dur="{CYCLE}s" repeatCount="indefinite" '
@@ -79,6 +91,7 @@ while x < 958:
 
 svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" font-family="ui-sans-serif,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif" role="img" aria-label="hey, i'm deepak">
 <style>
+{FACES}
 @keyframes eq{{0%,100%{{transform:scaleY(.18)}}50%{{transform:scaleY(1)}}}}
 @keyframes fade{{0%{{opacity:0}}100%{{opacity:1}}}}
 @keyframes sweep{{0%{{transform:translateX(-220px)}}100%{{transform:translateX(1320px)}}}}
@@ -102,15 +115,15 @@ svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{
 <!-- REC top-left -->
 <g style="opacity:0;animation:fade .5s ease forwards .1s">
 <circle cx="52" cy="40" r="6" fill="{RED}"><animate attributeName="opacity" values="1;1;.18;.18" keyTimes="0;0.5;0.52;1" dur="1.4s" repeatCount="indefinite" calcMode="discrete"/></circle>
-<text x="66" y="45" font-family="ui-monospace,Menlo,monospace" font-size="14" letter-spacing="3" fill="{GREY}">REC</text>
+<text x="66" y="45" font-family="{MONO}" font-size="14" letter-spacing="3" fill="{GREY}">REC</text>
 </g>
 <!-- heading -->
-<text x="44" y="112" font-size="52" font-weight="800" fill="{WHITE}" style="opacity:0;animation:fade .7s ease forwards .15s">hey, i'm deepak.</text>
+<text x="44" y="112" font-family="{SANS}" font-size="52" font-weight="700" fill="{WHITE}" style="opacity:0;animation:fade .7s ease forwards .15s">hey, i'm deepak.</text>
 <!-- typewriter -->
 {''.join(textels)}
 {''.join(caretels)}
 </svg>'''
 
-with open(os.path.join(OUT,"header-v4.svg"),"w") as f:
+with open(os.path.join(OUT,"header-v5.svg"),"w") as f:
     f.write(svg)
-print("wrote header-v4.svg", len(svg), "bytes")
+print("wrote header-v5.svg", len(svg), "bytes")

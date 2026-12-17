@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/header-v2.svg" alt="hey, i'm deepak" width="880">
+  <img src="assets/header-v3.svg" alt="hey, i'm deepak" width="880">
 </p>
 
 ### recent work

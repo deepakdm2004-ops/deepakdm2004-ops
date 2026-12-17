@@ -11,7 +11,7 @@ i'm a filmmaker and founder from india. i film the humans behind companies, and 
 - **project 03 — seven wonders of india** · coming soon.
 - **project 04 — [noflytea](https://noflytea.vercel.app)** · a flight tracker that's *free. because obviously.* no account, no paywall — your flights live in your own browser, nothing leaves the device. i built it because the popular one wants **$47.99/yr** just to show you a map. react + a 3d globe, offline-first, csv in and out. my first real vibe-coded app, and it's live.
 - **project 05 — why not midnight** · a late-night cloud kitchen i tried to run almost entirely on ai — one piece of software stitching swiggy, zomato and dineout into a single brain. got part of the way there, then called it.
-- **project 06 — a cafe in bhopal** · south-indian cuisine, built and run from the ground up.
+- **project 06 — [a cafe in bhopal](https://www.instagram.com/cafe.drumsticks/)** · south-indian cuisine, built and run from the ground up.
 - **project 07 — films for tech startups** · cutting cool videos for founders and tech companies. always cooking.
 
 ### links
